@@ -17,6 +17,9 @@ coverage.*
 *.coverprofile
 profile.cov
 
+# Binary
+spotify-now-playing-cli
+
 # Dependency directories (remove the comment below to include it)
 # vendor/
 
