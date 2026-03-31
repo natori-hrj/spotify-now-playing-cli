@@ -9,6 +9,7 @@ Spotifyで現在再生中の曲をターミナルに表示するCLIツール
 - 曲の進捗バー表示
 - ウォッチモード（`--watch`）でリアルタイム更新
 - 再生履歴の表示（`--history`）
+- WezTermペインにアルバムアート付きミニプレイヤーを常駐表示
 
 ## セットアップ
 
@@ -76,12 +77,37 @@ go build -o spotify-now .
 ./spotify-now --history --limit 10
 ```
 
+### WezTermプレイヤーモード
+
+WezTermの上部ペインにアルバムアート付きミニプレイヤーを常駐表示します。下のペインで通常作業を続けられます。
+
+```bash
+./spotify-now player
+```
+
+```
+┌──────────────────────────────────────────┐
+│ [Album Art]  ▶ Bohemian Rhapsody         │
+│                Queen                     │
+│                A Night at the Opera      │
+│                2:15 ████████░░░░░░░ 5:55 │
+├──────────────────────────────────────────┤
+│ $ 通常の作業スペース                       │
+│ $                                        │
+└──────────────────────────────────────────┘
+```
+
+上部ペインを閉じるには、ペインにフォーカスして `Ctrl+C` を押してください。
+
+> **Note:** WezTermが必要です。iTerm2 inline image protocolでアルバムアートを表示します。
+
 ## 技術スタック
 
 - Go
 - [cobra](https://github.com/spf13/cobra) - CLIフレームワーク
 - [godotenv](https://github.com/joho/godotenv) - 環境変数管理
 - [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) - OAuth2.0認証
+- [rasterm](https://github.com/BourgeoisBear/rasterm) - ターミナル画像表示
 
 ## ライセンス
 

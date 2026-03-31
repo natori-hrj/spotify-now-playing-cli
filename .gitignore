@@ -18,6 +18,7 @@ coverage.*
 profile.cov
 
 # Binary
+spotify-now
 spotify-now-playing-cli
 
 # Dependency directories (remove the comment below to include it)
