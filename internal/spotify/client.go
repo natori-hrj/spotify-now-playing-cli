@@ -25,9 +25,17 @@ type Artist struct {
 	Name string `json:"name"`
 }
 
+// Image represents a Spotify image.
+type Image struct {
+	URL    string `json:"url"`
+	Width  int    `json:"width"`
+	Height int    `json:"height"`
+}
+
 // Album represents a Spotify album.
 type Album struct {
-	Name string `json:"name"`
+	Name   string  `json:"name"`
+	Images []Image `json:"images"`
 }
 
 // Track represents a Spotify track.
